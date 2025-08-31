@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TempMail Pro - gcjgsci5g5oy@mechanicspedia.com</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-envelope"></i>
+                    <h1>TempMail Pro</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="refreshBtn" class="btn btn-secondary">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualiser
+                    </button>
+                    <button id="themeToggle" class="btn btn-icon">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Email Info Card -->
+        <div class="email-info-card">
+            <div class="email-display">
+                <i class="fas fa-at"></i>
+                <span id="currentEmail">gcjgsci5g5oy@mechanicspedia.com</span>
+                <button id="copyEmail" class="btn btn-copy">
+                    <i class="fas fa-copy"></i>
+                </button>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Initialisation...</span>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-inbox"></i>
+                <div class="stat-content">
+                    <span class="stat-number" id="totalEmails">0</span>
+                    <span class="stat-label">Messages</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div class="stat-content">
+                    <span class="stat-number" id="lastUpdate">--:--</span>
+                    <span class="stat-label">Dernière MAJ</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-shield-alt"></i>
+                <div class="stat-content">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Sécurisé</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content - Liste des emails uniquement -->
+        <main class="main-content">
+            <div class="emails-section">
+                <div class="section-header">
+                    <h2>Boîte de Réception</h2>
+                    <div class="auto-refresh">
+                        <label class="switch">
+                            <input type="checkbox" id="autoRefresh" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span>Auto-refresh</span>
+                    </div>
+                </div>
+                
+                <div id="emailsList" class="emails-list">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>Chargement...</h3>
+                        <p>Connexion à gcjgsci5g5oy@mechanicspedia.com</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal pour afficher les emails -->
+    <div id="emailModal" class="email-modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalSubject">Sujet de l'email</h3>
+                <button id="closeModal" class="btn btn-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-meta">
+                <div class="meta-row">
+                    <span class="meta-label">De:</span>
+                    <span id="modalFrom">expéditeur@exemple.com</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">À:</span>
+                    <span id="modalTo">destinataire@exemple.com</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Date:</span>
+                    <span id="modalDate">01/01/2024 12:00</span>
+                </div>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <p>Contenu de l'email...</p>
+            </div>
+            <div class="modal-actions">
+                <button id="deleteEmailBtn" class="btn btn-danger">
+                    <i class="fas fa-trash"></i>
+                    Supprimer
+                </button>
+                <button id="replyBtn" class="btn btn-secondary">
+                    <i class="fas fa-reply"></i>
+                    Répondre
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <span>Chargement des emails...</span>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
